@@ -33,6 +33,8 @@ import at.pcgamingfreaks.Message.MessageColor;
 import at.pcgamingfreaks.Reflection;
 import at.pcgamingfreaks.Util.StringUtils;
 import at.pcgamingfreaks.Version;
+import at.pcgamingfreaks.yaml.YAML;
+import at.pcgamingfreaks.yaml.YamlKeyNotFoundException;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -247,6 +249,24 @@ public class Config extends Configuration implements DatabaseConfiguration, ILan
 	public int getTPDelayTime()
 	{
 		return (getConfigE().getBoolean("Teleport.Delay", false) ? getConfigE().getInt("Teleport.DelayTime", 3) : 0);
+	}
+
+	public Map<String, Double> getTPDelayRanks()
+	{
+		final Map<String, Double> ranks = new TreeMap<>();
+		try
+		{
+			final YAML section = getConfigE().getSection("Teleport.DelayRanks");
+			for(final String key : section.getNodeKeys(false))
+			{
+				final double delay = section.getDouble(key, -1);
+				if(delay >= 0) ranks.put(key.toLowerCase(Locale.ROOT), delay);
+			}
+		}
+		catch(final YamlKeyNotFoundException ignored)
+		{
+		}
+		return Collections.unmodifiableMap(ranks);
 	}
 
 	public Set<String> getTpFilteredWorlds()

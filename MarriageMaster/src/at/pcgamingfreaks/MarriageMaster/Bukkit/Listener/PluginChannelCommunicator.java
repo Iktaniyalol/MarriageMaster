@@ -53,7 +53,6 @@ public class PluginChannelCommunicator extends PluginChannelCommunicatorBase imp
 	@Getter @Setter(AccessLevel.PRIVATE) private static String serverName = null;
 
 	private final MarriageMaster plugin;
-	private final long delayTime;
 	private boolean serverNameUpdated = false;
 	@Setter private TpCommand tpCommand = null;
 	@Setter private HomeCommand homeCommand = null;
@@ -62,7 +61,6 @@ public class PluginChannelCommunicator extends PluginChannelCommunicatorBase imp
 	{
 		super(plugin.getLogger(), plugin.getDatabase());
 		this.plugin = plugin;
-		delayTime = plugin.getConfiguration().getTPDelayTime() * 20L;
 		plugin.getServer().getPluginManager().registerEvents(this, plugin);
 		plugin.getServer().getMessenger().registerOutgoingPluginChannel(plugin, CHANNEL_BUNGEE_CORD);
 		plugin.getServer().getMessenger().registerIncomingPluginChannel(plugin, CHANNEL_BUNGEE_CORD, this);
@@ -279,7 +277,7 @@ public class PluginChannelCommunicator extends PluginChannelCommunicatorBase imp
 		@Override
 		public long getDelay()
 		{
-			return delayTime;
+			return plugin.getTpDelay().getDelayTicks(player.getPlayerOnline());
 		}
 	}
 	//endregion

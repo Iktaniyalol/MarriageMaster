@@ -47,7 +47,6 @@ public class HomeCommand extends MarryCommand
 {
 	private MarryCommand setHomeCommand, delHomeCommand;
 	private final Message messagePlayerNoHome, messageNoHome, messageTPed;
-	private final long delayTime;
 
 	public HomeCommand(MarriageMaster plugin)
 	{
@@ -56,8 +55,6 @@ public class HomeCommand extends MarryCommand
 		messagePlayerNoHome = plugin.getLanguage().getMessage("Ingame.Home.PlayerNoHome");
 		messageNoHome       = plugin.getLanguage().getMessage("Ingame.Home.NoHome");
 		messageTPed         = plugin.getLanguage().getMessage("Ingame.Home.TPed");
-
-		delayTime = plugin.getConfiguration().getTPDelayTime() * 20L;
 
 		if(plugin.getPluginChannelCommunicator() != null)
 		{
@@ -287,7 +284,7 @@ public class HomeCommand extends MarryCommand
 		@Override
 		public long getDelay()
 		{
-			return delayTime;
+			return ((MarriageMaster) plugin).getTpDelay().getDelayTicks(player.getPlayerOnline());
 		}
 	}
 

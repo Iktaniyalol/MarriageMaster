@@ -217,9 +217,19 @@ Range:
 
 # These settings will be used for all teleports (home and to partner)
 Teleport:
-  Delay: false
+  Delay: true
   # Time in seconds
-  DelayTime: 3
+  DelayTime: 5
+  # Teleport delay overrides per Vault/LuckPerms group (seconds). Players in a listed group use its value instead of DelayTime, unknown groups fall back to DelayTime.
+  DelayRanks:
+    чан: 4.5
+    отаку: 4.0
+    сан: 3.5
+    семпай: 3.0
+    сенсей: 2.5
+    доно: 2.0
+    ками: 1.5
+    хокай: 1.0
   # List of worlds where you can/can't teleport to (based on FilterMode)
   FilteredWorlds: []
   # Defines how the FilteredWorlds will be treated, block = prevent players from teleporting to these worlds; allow = allows players to teleport to only these worlds
@@ -238,15 +248,14 @@ BackpackShare:
   Enable: true
 
 Economy:
-  Enable: false
+  Enable: true
   # Each of the two players will have to pay half of the amount. Example: cost=100 -> player_a has to pay 50 and player_b has to pay 50
-  Marry: 100.0
-  # Each of the two players will have to pay half of the amount. Example: cost=100 -> player_a has to pay 50 and player_b has to pay 50
-  Divorce: 100.0
-  Tp: 25.0
-  Gift: 10.0
-  HomeTp: 25.0
-  SetHome: 100.0
+  Marry: 5000.0
+  Divorce: 0.0
+  Tp: 0.0
+  Gift: 0.0
+  HomeTp: 0
+  SetHome: 0.0
   ChangeSurname: 0
 
 # Allows the execution of commands on certain events related to the marriage

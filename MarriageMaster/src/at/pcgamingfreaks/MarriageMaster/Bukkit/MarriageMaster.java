@@ -78,6 +78,7 @@ public class MarriageMaster extends JavaPlugin implements MarriageMasterPlugin, 
 	@Getter private Database database = null;
 	@Getter private IBackpackIntegration backpacksIntegration = null;
 	@Getter private PluginChannelCommunicator pluginChannelCommunicator = null;
+	@Getter private TPDelay tpDelay = null;
 	@Getter private PrefixSuffixFormatter prefixSuffixFormatter = null;
 	private CommandManagerImplementation commandManager = null;
 	private MarriageManagerImpl marriageManager = null;
@@ -125,6 +126,7 @@ public class MarriageMaster extends JavaPlugin implements MarriageMasterPlugin, 
 			failedToEnablePlugin();
 			return;
 		}
+		tpDelay = new TPDelay(this);
 		updater.setChannel(config.getUpdateChannel());
 		if(config.useUpdater()) updater.update(); // Check for updates
 		language = new Language(this);

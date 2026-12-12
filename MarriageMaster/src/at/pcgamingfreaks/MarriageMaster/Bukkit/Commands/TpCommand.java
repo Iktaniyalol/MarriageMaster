@@ -63,7 +63,6 @@ public class TpCommand extends MarryCommand
 	private final Message messageRequestCanceledDisconnectRequester, messageRequestCanceledDisconnectTarget;
 	private final Set<String> worldList;
 	private final boolean safetyCheck, requireConfirmation, findSafeLocation, filterBlockMode;
-	private final long delayTime;
 
 	public TpCommand(MarriageMaster plugin)
 	{
@@ -74,7 +73,6 @@ public class TpCommand extends MarryCommand
 		safetyCheck         = plugin.getConfiguration().getSafetyCheck();
 		requireConfirmation = plugin.getConfiguration().getRequireConfirmation();
 		findSafeLocation    = plugin.getConfiguration().getFindSafeLocation();
-		delayTime           = plugin.getConfiguration().getTPDelayTime() * 20L;
 
 		//region loading messages
 		messageTeleport        = plugin.getLanguage().getMessage("Ingame.TP.Teleport");
@@ -238,7 +236,7 @@ public class TpCommand extends MarryCommand
 		@Override
 		public long getDelay()
 		{
-			return delayTime;
+			return ((MarriageMaster) plugin).getTpDelay().getDelayTicks(player.getPlayerOnline());
 		}
 	}
 
